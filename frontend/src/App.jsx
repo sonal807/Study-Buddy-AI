@@ -3079,6 +3079,8 @@ function App() {
 
         <span>Made for curious minds.</span>
         <span>© 2026 Study Buddy AI</span>
+        <a href="/privacy_policy.html">Privacy Policy</a>
+        <a href="/terms_of_service.html">Terms of Service</a>
       </footer>
     </div>
   );
