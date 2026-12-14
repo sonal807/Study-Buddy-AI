@@ -1,0 +1,429 @@
+/* Study Buddy AI — Learning Space dedicated view */
+.learning-space-main { min-height: 100vh; }
+.learning-space-header { align-items: flex-start; }
+.learning-space-header h1 { margin-bottom: 8px; }
+.learning-space-back {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #dce4d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #36523d;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.learning-space-back:hover { background: #f1f5ef; }
+.learning-space-welcome {
+  margin: 8px 0 28px;
+  padding: 30px 34px;
+  border: 1px solid #e1e8df;
+  border-radius: 11px;
+  background: #edf2eb;
+}
+.learning-space-welcome h2 {
+  margin: 11px 0 8px;
+  color: #2c4032;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(21px, 2.5vw, 28px);
+  letter-spacing: -.8px;
+}
+.learning-space-welcome p {
+  max-width: 650px;
+  margin: 0;
+  color: #778378;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.learning-space-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.learning-space-card {
+  display: flex;
+  min-height: 245px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 23px;
+  border: 1px solid #e5e9e2;
+  border-radius: 10px;
+  background: #fff;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.learning-space-card:hover {
+  transform: translateY(-2px);
+  border-color: #d5dfd3;
+  box-shadow: 0 10px 25px rgba(37, 51, 39, .045);
+}
+.learning-space-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  background: #edf2eb;
+  color: #4d7054;
+  font-size: 20px;
+}
+.learning-space-card h2 {
+  margin: 9px 0 7px;
+  color: #2c382f;
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+  letter-spacing: -.35px;
+}
+.learning-space-card p {
+  margin: 0 0 16px;
+  color: #818980;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.learning-space-stat {
+  margin-top: auto;
+  color: #42664b;
+  font-size: 12px;
+}
+.learning-space-status {
+  margin-top: auto;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #f3f5f1;
+  color: #788477;
+  font-size: 10px;
+  font-weight: 600;
+}
+.learning-space-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #294d3b;
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.learning-space-card button:hover { background: #1d3e2e; }
+
+/* Learning Progress workspace */
+.learning-progress-workspace {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid #e5e9e2;
+  border-radius: 10px;
+  background: #fff;
+  scroll-margin-top: 24px;
+}
+.learning-progress-heading,
+.learning-progress-history-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.learning-progress-heading h2 {
+  margin: 8px 0 6px;
+  color: #2c382f;
+  font-family: 'Manrope', sans-serif;
+  font-size: 21px;
+}
+.learning-progress-heading p {
+  margin: 0;
+  color: #818980;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.learning-progress-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.learning-progress-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.learning-progress-stat-card {
+  display: flex;
+  min-height: 100px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e7ece5;
+  border-radius: 8px;
+  background: #f8faf7;
+}
+.learning-progress-stat-card span {
+  color: #778378;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.learning-progress-stat-card strong {
+  color: #31543c;
+  font-family: 'Manrope', sans-serif;
+  font-size: 25px;
+}
+.learning-progress-history {
+  margin-top: 8px;
+}
+.learning-progress-history-heading h3 {
+  margin: 7px 0 14px;
+  color: #2c382f;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+}
+.learning-progress-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e7ece5;
+  border-radius: 8px;
+}
+.learning-progress-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+.learning-progress-table th,
+.learning-progress-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #edf0eb;
+  color: #59665b;
+  font-size: 11px;
+}
+.learning-progress-table th {
+  background: #f5f8f3;
+  color: #526653;
+  font-weight: 700;
+}
+.learning-progress-table td strong { color: #31543c; }
+.learning-progress-table tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 900px) {
+  .learning-progress-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .learning-space-header { flex-direction: column; align-items: stretch; }
+  .learning-space-back { align-self: flex-start; }
+  .learning-space-welcome { padding: 24px 21px; }
+  .learning-space-grid { grid-template-columns: 1fr; gap: 12px; }
+  .learning-space-card { min-height: 215px; padding: 19px; }
+  .learning-progress-workspace { padding: 18px 14px; }
+  .learning-progress-heading { flex-direction: column; }
+  .learning-progress-heading-actions { width: 100%; }
+  .learning-progress-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .learning-progress-stat-card { min-height: 90px; padding: 13px; }
+  .learning-progress-stat-card strong { font-size: 22px; }
+}
+
+/* PDF Bookmarks workspace */
+.bookmarks-workspace {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid #e5e9e2;
+  border-radius: 10px;
+  background: #fff;
+  scroll-margin-top: 24px;
+}
+.bookmark-editor {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid #e5e9e2;
+  border-radius: 9px;
+  background: #fbfcfa;
+}
+.bookmark-editor label {
+  display: grid;
+  gap: 7px;
+  color: #59665b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bookmark-editor input,
+.bookmark-editor select,
+.bookmark-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #dfe5dc;
+  border-radius: 7px;
+  background: #fff;
+  color: #2c382f;
+  font: inherit;
+  font-size: 13px;
+}
+.bookmark-editor textarea { resize: vertical; line-height: 1.6; }
+.bookmark-editor input:focus,
+.bookmark-editor select:focus,
+.bookmark-editor textarea:focus {
+  outline: 2px solid rgba(77, 112, 84, .18);
+  border-color: #7f9a82;
+}
+.bookmark-editor button { justify-self: start; }
+.bookmark-helper-text {
+  margin: 0;
+  color: #778378;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.bookmark-list { display: grid; gap: 12px; }
+.bookmark-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 14px;
+  padding: 18px;
+  border: 1px solid #e5e9e2;
+  border-radius: 9px;
+  background: #fff;
+}
+.bookmark-item-main {
+  min-width: 0;
+  grid-column: 1;
+}
+.bookmark-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
+}
+.bookmark-view-button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #dce4d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #36523d;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bookmark-view-button:hover { background: #f1f5ef; }
+.bookmark-item-actions .flashcard-delete-button { flex: 0 0 auto; }
+.bookmark-item h3 {
+  margin: 7px 0 5px;
+  color: #2c382f;
+  font-size: 15px;
+}
+.bookmark-source,
+.bookmark-content {
+  margin: 5px 0;
+  color: #68756a;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.bookmark-content { color: #3f4b41; }
+.bookmark-item small { display: block; margin-top: 9px; color: #879187; font-size: 10px; }
+.bookmark-item .flashcard-delete-button { flex: 0 0 auto; }
+.summary-feedback-success {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border: 1px solid #cfe3d1;
+  border-radius: 7px;
+  background: #f1f8f1;
+  color: #315c38;
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .bookmarks-workspace { padding: 16px; }
+  .bookmark-item {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 14px;
+    padding: 15px;
+  }
+  .bookmark-item-main,
+  .bookmark-item-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .bookmark-item-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+/* In-app PDF reader and bookmark controls */
+.pdf-reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(18, 27, 20, .72);
+}
+.pdf-reader-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(1500px, 100%);
+  height: min(94vh, 1000px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f8faf7;
+  box-shadow: 0 24px 80px rgba(0,0,0,.28);
+}
+.pdf-reader-header,
+.pdf-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e3e9e1;
+  background: #fff;
+}
+.pdf-reader-header h2 { margin: 4px 0 0; color: #2c382f; font-size: 17px; }
+.pdf-reader-toolbar { justify-content: flex-start; flex-wrap: wrap; }
+.pdf-reader-toolbar button,
+.pdf-reader-bookmark-button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 13px;
+  background: #315d45;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pdf-reader-toolbar button:disabled,
+.pdf-reader-bookmark-button:disabled { opacity: .55; cursor: not-allowed; }
+.pdf-reader-toolbar label { display: flex; align-items: center; gap: 7px; color: #4b594d; font-size: 12px; }
+.pdf-reader-toolbar input { width: 64px; padding: 7px; border: 1px solid #d7dfd5; border-radius: 6px; }
+.pdf-reader-body { display: grid; grid-template-columns: minmax(0, 1fr) 285px; flex: 1; min-height: 0; }
+.pdf-reader-body iframe { width: 100%; height: 100%; min-height: 0; border: 0; background: #e9ece8; }
+.pdf-reader-selection-panel { display: flex; flex-direction: column; gap: 11px; padding: 18px; overflow-y: auto; border-left: 1px solid #e3e9e1; background: #fff; }
+.pdf-reader-selection-panel p { margin: 0; color: #6d796e; font-size: 12px; line-height: 1.6; }
+.pdf-reader-selection-panel input,
+.pdf-reader-selection-panel textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #dfe5dc; border-radius: 7px; font: inherit; font-size: 12px; }
+.pdf-reader-selection-panel textarea { resize: vertical; line-height: 1.6; }
+.pdf-reader-error,.pdf-reader-success { padding: 9px; border-radius: 6px; }
+.pdf-reader-error { color: #a33; background: #fff0f0; }
+.pdf-reader-success { color: #315c38 !important; background: #f1f8f1; }
+@media (max-width: 760px) {
+  .pdf-reader-overlay { padding: 0; }
+  .pdf-reader-modal { width: 100%; height: 100%; border-radius: 0; }
+  .pdf-reader-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .pdf-reader-selection-panel { max-height: 34vh; border-left: 0; border-top: 1px solid #e3e9e1; }
+  .pdf-reader-header { align-items: flex-start; }
+  .pdf-reader-header h2 { max-width: 65vw; overflow-wrap: anywhere; }
+}
